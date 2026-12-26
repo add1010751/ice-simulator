@@ -398,8 +398,8 @@
     }
 
     #recentSImages img {
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
       justify-self: center;
       object-fit: contain;
       border: 1px solid rgba(255, 215, 0, 0.35);
@@ -554,6 +554,47 @@
     ::-webkit-scrollbar-thumb { background: #3b3b4d; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #55556e; }
 
+    /* 底部連結區塊 */
+    .footer-links {
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 0 2px;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-separator {
+      color: #888;
+    }
+
+    .footer-updated {
+      margin-left: auto;
+      text-align: right;
+      color: #666;
+      font-size: 0.85rem;
+    }
+
+    .footer-links a {
+      color: #666;
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: #a0a0b0;
+      text-decoration: underline;
+    }
+
     /* 手機排版微調 */
     @media (max-width: 767px) {
       body { padding: 12px; }
@@ -568,6 +609,10 @@
       .btn-reset {
         margin-left: 0;
         width: 100%;
+      }
+      .footer-links {
+        flex-wrap: wrap;
+        gap: 8px;
       }
     }
   </style>
@@ -683,6 +728,19 @@
         <div id="probabilitiesList"></div>
       </div>
     </section>
+  </div>
+
+  <!-- 5. 底部來源超連結與瀏覽統計 -->
+  <div class="footer-links">
+    <div class="footer-left">
+      <a class="footer-old" href="https://add1010751.github.io/Nebulon-Suit-Armor/" target="_blank" rel="noopener noreferrer">內布隆防具模擬</a>
+      <span class="footer-separator">｜</span>
+      <a class="footer-old" href="https://add1010751.github.io/undead-dragon/" target="_blank" rel="noopener noreferrer">死龍武器模擬</a>
+    </div>
+    <div style="margin-left: auto; text-align: right;">
+      <div class="footer-updated">最後更新日期：2026/12/26</div>
+      <div class="footer-updated">累積瀏覽：<span id="visit-count">--</span></div>
+    </div>
   </div>
 
 </div>
@@ -956,6 +1014,29 @@
   window.onload = () => {
     init();
   };
+</script>
+<script>
+  // --- 累積瀏覽人數 (GoatCounter) ---
+  const GOATCOUNTER_CODE = 'add1010751';
+
+  if (GOATCOUNTER_CODE !== 'null') {
+    const base = `https://${GOATCOUNTER_CODE}.goatcounter.com`;
+
+    // 記錄本次瀏覽
+    const tracker = document.createElement('script');
+    tracker.async = true;
+    tracker.src = 'https://gc.zgo.at/count.js';
+    tracker.dataset.goatcounter = `${base}/count`;
+    document.body.appendChild(tracker);
+
+    // 讀取本頁累積數字
+    fetch(`${base}/counter/${encodeURIComponent(location.pathname)}.json`)
+      .then(res => res.ok ? res.json() : Promise.reject(res.status))
+      .then(data => {
+        document.getElementById('visit-count').textContent = data.count;
+      })
+      .catch(err => console.warn('瀏覽人數讀取失敗:', err));
+  }
 </script>
 
 </body>
