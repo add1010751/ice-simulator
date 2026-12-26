@@ -40,6 +40,7 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      height: 100%;
     }
 
     /* 左側內的連抽操作面板區塊 */
@@ -337,6 +338,7 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      height: 100%;
       min-height: 360px;
     }
 
@@ -346,11 +348,12 @@
     }
 
     .right-sub-section.log-grow {
-      flex-grow: 1;
+      flex: 1 1 0;
+      min-height: 0;
     }
 
     #result {
-      flex-grow: 1;
+      flex: 1 1 0;
       white-space: pre-line;
       font-family: Consolas, Monaco, "Courier New", monospace;
       font-size: 13.5px;
@@ -374,6 +377,7 @@
       gap: 10px;
       height: 226px; /* 固定三行圖示高度，超過出現捲軸不跟著放大 */
       overflow-y: auto;
+      scrollbar-gutter: stable; /* 預留捲軸空間，避免出現捲軸時改變圖示大小 */
       padding: 10px;
       background: rgba(0, 0, 0, 0.25);
       border: 1px solid var(--border-color);
@@ -381,8 +385,9 @@
     }
 
     #recentSImages img {
-      width: 100%;
-      aspect-ratio: 1;
+      width: 60px;
+      height: 60px;
+      justify-self: center;
       object-fit: contain;
       border: 1px solid rgba(255, 215, 0, 0.35);
       border-radius: 6px;
@@ -406,35 +411,108 @@
     }
 
     /* 獎項統計列表 */
-    #summary {
+    .summary-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .summary-split {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .summary-col {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .summary-col-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    .summary-list {
       list-style: none;
       padding: 0;
       margin: 0;
-      max-height: 360px;
+      max-height: 320px;
       overflow-y: auto;
       font-size: 0.9rem;
     }
 
-    #summary li {
+    .summary-list li {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       padding: 6px 8px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
 
-    /* 5. 底部雙欄：左(獎項統計) 右(機率一覽) */
+    .summary-item-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .summary-s-img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      border-radius: 6px;
+      background: var(--slot-bg);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    /* 5. 底部上下設計：獎項統計 -> 機率一覽 */
     .bottom-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 20px;
     }
 
-    @media (min-width: 768px) {
-      .bottom-grid {
-        grid-template-columns: 1fr 1fr;
-        align-items: stretch;
-      }
+    /* 伸縮式機率一覽面板 */
+    .accordion-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .accordion-toggle-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .accordion-toggle-btn:hover {
+      background-color: rgba(255, 215, 0, 0.08);
+      color: var(--primary-color);
+    }
+
+    .accordion-content {
+      display: none;
+      padding: 0 20px 20px 20px;
+      border-top: 1px solid var(--border-color);
     }
 
     #probabilitiesList {
@@ -444,6 +522,7 @@
       max-height: 360px;
       overflow-y: auto;
       font-size: 0.9rem;
+      margin-top: 15px;
     }
 
     .prob-item {
@@ -565,16 +644,28 @@
 
   </div>
 
-  <!-- 4. 底部雙欄：左(獎項統計) / 右(機率一覽) -->
+  <!-- 4. 底部上下設計：獎項統計 -> 機率一覽(預設捲起) -->
   <div class="bottom-grid">
-    <section class="card">
+    <section class="card" id="summaryCard" style="display: none;">
       <h3>獎項統計</h3>
-      <ul id="summary"></ul>
+      <div class="summary-split">
+        <div class="summary-col" id="summarySCol" style="display: none;">
+          <ul id="summaryS" class="summary-list"></ul>
+        </div>
+        <div class="summary-col" id="summaryOtherCol" style="display: none;">
+          <ul id="summaryOther" class="summary-list"></ul>
+        </div>
+      </div>
     </section>
 
-    <section class="card">
-      <h3>機率一覽</h3>
-      <div id="probabilitiesList"></div>
+    <section class="card accordion-card">
+      <button class="accordion-toggle-btn" onclick="toggleProbabilitiesMenu()">
+        <span>機率一覽</span>
+        <span id="prob-accordion-arrow">▼</span>
+      </button>
+      <div id="prob-accordion-content" class="accordion-content">
+        <div id="probabilitiesList"></div>
+      </div>
     </section>
   </div>
 
@@ -730,19 +821,41 @@
 
   // 更新各獎項統計
   function updateStats() {
-    const summary = document.getElementById("summary");
-    summary.innerHTML = "";
+    const summaryCard = document.getElementById("summaryCard");
+    const summarySCol = document.getElementById("summarySCol");
+    const summaryOtherCol = document.getElementById("summaryOtherCol");
+    const summaryS = document.getElementById("summaryS");
+    const summaryOther = document.getElementById("summaryOther");
+    summaryS.innerHTML = "";
+    summaryOther.innerHTML = "";
+
+    let hasS = false;
+    let hasOther = false;
+
     for (const item of items) {
       const name = item[0];
       const rarity = item[2];
+      const imgUrl = item[3];
       const count = stats[name];
       if (count > 0) {
         const li = document.createElement("li");
-        let color = rarity === 'S' ? '#ffd700' : rarity === 'A' ? '#4fc3f7' : '#a0a0b0';
-        li.innerHTML = `<span><span style="color:${color}; font-weight:bold;">[${rarity}]</span> ${name}</span><span style="font-family:Consolas,monospace;">× ${count}</span>`;
-        summary.appendChild(li);
+        if (rarity === 'S') {
+          hasS = true;
+          const imgHtml = imgUrl ? `<img class="summary-s-img" src="${imgUrl}" alt="${name}" title="${name}">` : "";
+          li.innerHTML = `<span class="summary-item-left">${imgHtml}<span><span style="color:#ffd700; font-weight:bold;">[S]</span> ${name}</span></span><span style="font-family:Consolas,monospace; white-space:nowrap;">× ${count}</span>`;
+          summaryS.appendChild(li);
+        } else {
+          hasOther = true;
+          const color = rarity === 'A' ? '#4fc3f7' : '#a0a0b0';
+          li.innerHTML = `<span><span style="color:${color}; font-weight:bold;">[${rarity}]</span> ${name}</span><span style="font-family:Consolas,monospace; white-space:nowrap;">× ${count}</span>`;
+          summaryOther.appendChild(li);
+        }
       }
     }
+
+    summarySCol.style.display = hasS ? "block" : "none";
+    summaryOtherCol.style.display = hasOther ? "block" : "none";
+    summaryCard.style.display = (hasS || hasOther) ? "block" : "none";
   }
 
   // 更新抽數與花費顯示
@@ -813,6 +926,15 @@
       const color = rarity === 'S' ? '#ffd700' : rarity === 'A' ? '#4fc3f7' : '#a0a0b0';
       return `<div class="prob-item"><span><span style="font-weight:bold; color:${color}">[${rarity}]</span> ${name}</span><span style="color:#a0a0b0; font-family:Consolas,monospace;">${probPercent}%</span></div>`;
     }).join("");
+  }
+
+  // 切換機率一覽展開/捲起
+  function toggleProbabilitiesMenu() {
+    const content = document.getElementById("prob-accordion-content");
+    const arrow = document.getElementById("prob-accordion-arrow");
+    const isOpen = content.style.display === "block";
+    content.style.display = isOpen ? "none" : "block";
+    arrow.textContent = isOpen ? "▼" : "▲";
   }
 
   window.onload = () => {
