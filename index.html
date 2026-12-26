@@ -122,6 +122,18 @@
       font-size: 1.8rem;
       letter-spacing: 1px;
       text-shadow: 0 0 12px rgba(255, 215, 0, 0.3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .title-icon {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      vertical-align: middle;
     }
 
     /* 2. 連抽操作面板 */
@@ -385,8 +397,8 @@
     }
 
     #recentSImages img {
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
       justify-self: center;
       object-fit: contain;
       border: 1px solid rgba(255, 215, 0, 0.35);
@@ -565,7 +577,10 @@
 
   <!-- 1. 標題 -->
   <header class="card">
-    <h1 id="bannerTitle">封印的遺物挫冰機</h1>
+    <h1>
+      <img src="https://github.com/add1010751/ice-simulator/blob/main/image/Common/Icon_-_Relic_Burner.png?raw=true" alt="封印的遺物挫冰機" class="title-icon">
+      <span id="bannerTitle">封印的遺物挫冰機</span>
+    </h1>
   </header>
 
   <!-- 2. 連抽操作面板 -->
