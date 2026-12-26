@@ -385,8 +385,8 @@
     }
 
     #recentSImages img {
-      width: 60px;
-      height: 60px;
+      width: 64px;
+      height: 64px;
       justify-self: center;
       object-fit: contain;
       border: 1px solid rgba(255, 215, 0, 0.35);
@@ -754,13 +754,13 @@
 
     if (banners[currentBanner]) {
       items = banners[currentBanner].items;
-      document.getElementById("bannerTitle").textContent = `封印的遺物挫冰機("${currentBanner}")`;
+      document.getElementById("bannerTitle").textContent = `封印的遺物挫冰機(${currentBanner})`;
       resetAll();
       updateProbabilities();
     } else {
       loadBanner(currentBanner).then(() => {
         items = banners[currentBanner].items;
-        document.getElementById("bannerTitle").textContent = `封印的遺物挫冰機("${currentBanner}")`;
+        document.getElementById("bannerTitle").textContent = `封印的遺物挫冰機(${currentBanner})`;
         resetAll();
         updateProbabilities();
       }).catch(err => alert("載入獎池失敗：" + err));
