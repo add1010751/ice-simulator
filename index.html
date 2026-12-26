@@ -4,186 +4,330 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>冰機模擬器</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/webp"
       href="https://raw.githubusercontent.com/add1010751/ice-simulator/refs/heads/main/image/Common/Icon_-_Relic_Burner.png">
   <style>
     :root {
-      --primary-color: #2196F3;
-      --primary-dark: #1976D2;
-      --accent-color: #00BCD4;
-      --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-      --card-bg: #ffffff;
-      --text-main: #333;
-      --text-sub: #666;
+      --bg-color: #121218;
+      --panel-bg: #1e1e26;
+      --slot-bg: #2a2a35;
+      --border-color: #333340;
+      --primary-color: #ffd700;
+      --primary-dark: #c9a000;
+      --accent-color: #ffe57f;
+      --danger-color: #ff5722;
+      --text-main: #e0e0e0;
+      --text-sub: #a0a0b0;
       --border-radius: 12px;
-      --shadow: 0 4px 6px rgba(0,0,0,0.1);
+      --shadow: 0 10px 30px rgba(0,0,0,0.45);
     }
 
     * { box-sizing: border-box; }
 
     body {
-      font-family: 'Segoe UI', "Microsoft JhengHei", Arial, sans-serif;
-      background: var(--bg-gradient);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-color);
       color: var(--text-main);
       margin: 0;
       padding: 20px;
       min-height: 100vh;
     }
 
-    /* Layout Container */
+    /* 主容器 */
     .container {
-      max-width: 1200px;
+      max-width: 1000px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr;
+      display: flex;
+      flex-direction: column;
       gap: 20px;
     }
 
-    /* Header Section */
-    header {
-      text-align: center;
-      background: var(--card-bg);
-      padding: 20px;
-      border-radius: var(--border-radius);
-      box-shadow: var(--shadow);
-      position: relative;
-    }
-
-    h1 { margin: 10px 0; color: var(--primary-dark); font-size: 1.8rem; }
-
-    .banner-selector-wrapper {
-      margin-bottom: 15px;
-    }
-
-    select#bannerSelect {
-      padding: 8px 12px;
-      border-radius: 6px;
-      border: 1px solid #ddd;
-      font-size: 16px;
-      width: 100%;
-      max-width: 300px;
-      background-color: #f9f9f9;
-      cursor: pointer;
-    }
-
-    /* Main Content Grid */
-    .main-content {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    @media (min-width: 992px) {
-      .main-content {
-        grid-template-columns: 350px 1fr; /* Left Sidebar, Right Log */
-      }
-    }
-
-    /* Cards */
+    /* 卡片共用樣式 */
     .card {
-      background: var(--card-bg);
+      background: var(--panel-bg);
+      border: 1px solid var(--border-color);
       border-radius: var(--border-radius);
       box-shadow: var(--shadow);
       padding: 20px;
-      margin-bottom: 20px;
     }
 
     .card h3 {
-      margin-top: 0;
-      border-bottom: 2px solid #f0f0f0;
+      margin: 0 0 15px 0;
       padding-bottom: 10px;
-      font-size: 1.1rem;
-      color: var(--primary-dark);
+      border-bottom: 1px solid var(--border-color);
+      font-size: 1.05rem;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    /* Controls */
-    .controls {
+    /* 1. 標題區塊 */
+    header.card {
+      text-align: center;
+      padding: 18px 20px;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--primary-color);
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+      text-shadow: 0 0 12px rgba(255, 215, 0, 0.3);
+    }
+
+    /* 2. 連抽操作面板 */
+    .controls-bar {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 10px;
-      justify-content: center;
-      margin-bottom: 15px;
     }
 
     button {
-      background-color: var(--primary-color);
-      color: white;
-      border: none;
-      border-radius: 6px;
-      padding: 10px 16px;
+      background-color: var(--slot-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px 18px;
       font-size: 15px;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s;
-      flex: 1 1 auto;
-      min-width: 80px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.1s, background-color 0.2s, border-color 0.2s, color 0.2s;
+      font-family: inherit;
     }
 
     button:hover {
-      background-color: var(--primary-dark);
-      transform: translateY(-1px);
+      background-color: #353545;
+      border-color: var(--primary-color);
+      color: #fff;
     }
 
-    button.btn-reset {
-      background-color: #FF5722;
+    button:active {
+      transform: scale(0.97);
     }
-    button.btn-reset:hover { background-color: #E64A19; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+      color: #000;
+      border: none;
+      box-shadow: 0 4px 12px rgba(255, 215, 0, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #ffe57f, #ffd700);
+      color: #000;
+    }
+
+    .btn-reset {
+      background: rgba(255, 87, 34, 0.12);
+      color: var(--danger-color);
+      border: 1px solid rgba(255, 87, 34, 0.5);
+      margin-left: auto;
+    }
+
+    .btn-reset:hover {
+      background: rgba(255, 87, 34, 0.25);
+      border-color: var(--danger-color);
+      color: #ff8a65;
+    }
 
     .custom-draw {
       display: flex;
-      gap: 10px;
-      width: 100%;
-      margin-top: 10px;
-    }
-    
-    .custom-draw input {
-      flex: 1;
-      padding: 10px;
-      border: 1px solid #ddd;
-      border-radius: 6px;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 220px;
+      min-width: 220px;
     }
 
-    /* Progress & Stats */
-    .progress-container {
-      margin: 15px 0;
+    .custom-draw input {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-size: 14px;
+      font-family: inherit;
     }
-    
+
+    .custom-draw input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+
+    /* 3. 中間雙欄：左(下拉選單+統計資訊) 右(抽取紀錄) */
+    .middle-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .middle-grid {
+        grid-template-columns: 360px 1fr;
+        align-items: stretch;
+      }
+    }
+
+    .left-stats-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* 下拉選單 */
+    .banner-selector-wrapper {
+      position: relative;
+    }
+
+    .banner-selector-label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    select#bannerSelect {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #444;
+      font-size: 15px;
+      background-color: var(--bg-color);
+      color: #fff;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    select#bannerSelect:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+
+    /* 統計資訊 */
+    .progress-container {
+      margin: 6px 0 14px 0;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
     .progress {
-      background-color: #e0e0e0;
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
       border-radius: 10px;
       overflow: hidden;
-      height: 24px;
-      box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+      height: 22px;
     }
 
     .progress-bar {
-      background: linear-gradient(90deg, #4CAF50, #8BC34A);
+      background: linear-gradient(90deg, #c9a000, #ffd700);
       height: 100%;
-      line-height: 24px;
-      color: white;
-      font-weight: bold;
-      text-shadow: 0 1px 1px rgba(0,0,0,0.3);
-      transition: width 0.3s ease;
+      width: 0%;
+      line-height: 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #000;
+      font-weight: 700;
+      transition: width 0.25s ease;
     }
 
     .stat-row {
       display: flex;
       justify-content: space-between;
-      margin: 8px 0;
-      border-bottom: 1px dashed #eee;
-      padding-bottom: 4px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+      font-size: 0.95rem;
     }
-    .stat-label { color: var(--text-sub); }
-    .stat-value { font-weight: bold; color: var(--text-main); }
 
-    /* Inventory (Recent S) */
+    .stat-label { color: var(--text-sub); }
+    .stat-value { font-weight: 700; color: #fff; font-family: Consolas, monospace; }
+    .stat-value.highlight { color: var(--accent-color); }
+
+    .rate-note {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      text-align: right;
+      margin-top: 6px;
+    }
+
+    /* 獎項統計列表 (放在左側統計卡片底部) */
+    .summary-section {
+      margin-top: 4px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .summary-title {
+      font-size: 0.9rem;
+      color: var(--primary-color);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    #summary {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-height: 170px;
+      overflow-y: auto;
+      font-size: 0.88rem;
+    }
+
+    #summary li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* 右側抽取紀錄 */
+    .right-log-panel {
+      display: flex;
+      flex-direction: column;
+      min-height: 360px;
+    }
+
+    #result {
+      flex-grow: 1;
+      white-space: pre-line;
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      font-size: 13.5px;
+      line-height: 1.55;
+      min-height: 320px;
+      max-height: 500px;
+      overflow-y: auto;
+      background: #0d0d12;
+      border: 1px solid var(--border-color);
+      color: #d8d8e6;
+      padding: 14px;
+      border-radius: 8px;
+    }
+
+    /* 4. 獲得的 [S] 道具 */
     #recentSImages {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
-      gap: 8px;
-      max-height: 250px;
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      gap: 10px;
+      min-height: 76px;
+      max-height: 220px;
       overflow-y: auto;
-      padding: 5px;
-      background: #fafafa;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border-color);
       border-radius: 8px;
     }
 
@@ -191,101 +335,150 @@
       width: 100%;
       aspect-ratio: 1;
       object-fit: contain;
-      border: 1px solid #e0e0e0;
+      border: 1px solid rgba(255, 215, 0, 0.35);
       border-radius: 6px;
-      background: #fff;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-      transition: transform 0.2s;
-    }
-    #recentSImages img:hover { transform: scale(1.1); z-index: 10; }
-
-    /* Result Log */
-    #result {
-      white-space: pre-line;
-      font-family: Consolas, Monaco, "Courier New", monospace;
-      font-size: 14px;
-      line-height: 1.5;
-      max-height: 900px; /* Taller on desktop */
-      overflow-y: auto;
-      background: #1e1e1e; /* Dark terminal style for contrast */
-      color: #e0e0e0;
-      padding: 15px;
-      border-radius: 8px;
+      background: var(--slot-bg);
+      padding: 3px;
+      transition: transform 0.15s, border-color 0.15s;
     }
 
-    /* Scrollbar styling */
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #aaa; }
+    #recentSImages img:hover {
+      transform: scale(1.08);
+      border-color: var(--accent-color);
+      z-index: 2;
+    }
 
-    /* Probability List */
-    #probabilities {
-      max-height: 200px;
+    .empty-tip {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--text-sub);
+      font-size: 0.9rem;
+      padding: 18px 0;
+    }
+
+    /* 獎項統計列表 */
+    #summary {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-height: 360px;
       overflow-y: auto;
       font-size: 0.9rem;
     }
-    #probabilitiesList div {
-      padding: 4px 0;
-      border-bottom: 1px solid #eee;
-    }
-    
-    #summary li {
-        list-style: none;
-        padding: 5px 0;
-        border-bottom: 1px solid #f0f0f0;
-    }
-    #summary { padding-left: 0; }
 
+    #summary li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* 5. 底部雙欄：左(獎項統計) 右(機率一覽) */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .bottom-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: stretch;
+      }
+    }
+
+    #probabilitiesList {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+    }
+
+    .prob-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      background: var(--slot-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+    }
+
+    /* 捲軸美化 */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #14141b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb { background: #3b3b4d; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #55556e; }
+
+    /* 手機排版微調 */
+    @media (max-width: 767px) {
+      body { padding: 12px; }
+      .controls-bar > button.btn-primary {
+        flex: 1 1 calc(25% - 8px);
+        padding: 10px 6px;
+        font-size: 14px;
+      }
+      .custom-draw {
+        flex: 1 1 100%;
+      }
+      .btn-reset {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
 
 <div class="container">
-  
-  <!-- Header: Select & Title -->
-  <header>
-    <div class="banner-selector-wrapper">
-      <select id="bannerSelect" onchange="switchBanner()"></select>
-    </div>
-    <h1 id="bannerTitle">冰機模擬器</h1>
+
+  <!-- 1. 標題 -->
+  <header class="card">
+    <h1 id="bannerTitle">封印的遺物挫冰機</h1>
   </header>
 
-  <div class="main-content">
-    
-    <!-- Left Column: Controls & Stats -->
-    <div class="left-panel">
-      
-      <!-- Control Panel -->
-      <div class="card">
-        <h3>操作面板</h3>
-        <div class="controls">
-          <button onclick="draw(1)">單抽</button>
-          <button onclick="draw(10)">10連</button>
-          <button onclick="draw(30)">30連</button>
-          <button onclick="draw(100)">100連</button>
-        </div>
-        
-        <div class="custom-draw">
-          <input type="number" id="customDrawCount" placeholder="輸入自訂抽數" min="1" />
-          <button onclick="drawCustom()" style="flex: 0 0 auto;">連抽</button>
-        </div>
-        
-        <div style="margin-top: 15px;">
-           <button class="btn-reset" onclick="resetAll()" style="width: 100%">🔄 重置模擬器</button>
-        </div>
+  <!-- 2. 連抽操作面板 -->
+  <section class="card">
+    <div class="controls-bar">
+      <button class="btn-primary" onclick="draw(1)">單抽</button>
+      <button class="btn-primary" onclick="draw(10)">10連</button>
+      <button class="btn-primary" onclick="draw(30)">30連</button>
+      <button class="btn-primary" onclick="draw(100)">100連</button>
+
+      <div class="custom-draw">
+        <input type="number" id="customDrawCount" placeholder="輸入自訂抽數" min="1" />
+        <button onclick="drawCustom()">連抽</button>
       </div>
 
-      <!-- Stats Panel -->
-      <div class="card">
+      <button class="btn-reset" onclick="resetAll()">🔄 重置</button>
+    </div>
+  </section>
+
+  <!-- 3. 中間雙欄：左(下拉選單+統計資訊) / 右(抽取紀錄) -->
+  <div class="middle-grid">
+
+    <!-- 左側：下拉選單與統計資訊 -->
+    <section class="card left-stats-panel">
+      <div class="banner-selector-wrapper">
+        <label class="banner-selector-label" for="bannerSelect">選擇獎池</label>
+        <select id="bannerSelect" onchange="switchBanner()"></select>
+      </div>
+
+      <div>
         <h3>統計資訊</h3>
         <div class="progress-container">
-          <div style="margin-bottom: 5px; font-size: 0.9em; color: #666;">保底進度</div>
+          <div class="progress-header">
+            <span>保底進度</span>
+            <span id="pityText">0.00%</span>
+          </div>
           <div class="progress">
             <div class="progress-bar" id="pityBar">0%</div>
           </div>
         </div>
-        
+
         <div class="stat-row">
           <span class="stat-label">保底次數</span>
           <span class="stat-value" id="pityCount">0</span>
@@ -296,153 +489,79 @@
         </div>
         <div class="stat-row">
           <span class="stat-label">總花費 (48NT/抽)</span>
-          <span class="stat-value" style="color: #E91E63;">NT$ <span id="totalCost">0</span></span>
+          <span class="stat-value highlight">NT$ <span id="totalCost">0</span></span>
         </div>
-        <!-- 新增港幣換算 -->
         <div class="stat-row">
           <span class="stat-label">約合港幣 (HKD)</span>
-          <span class="stat-value" style="color: #E91E63;">HK$ <span id="totalCostHKD">0</span></span>
+          <span class="stat-value highlight">HK$ <span id="totalCostHKD">0</span></span>
         </div>
-        <div style="font-size: 0.8em; color: #999; text-align: right; margin-top: 5px;">
-           即時匯率: <span id="exchangeRateDisplay">載入中...</span>
-        </div>
-      </div>
-
-      <!-- S-Rank Inventory -->
-      <div class="card">
-        <h3>獲得的 [S] 道具</h3>
-        <div id="recentSImages"></div>
-      </div>
-
-      <!-- Item Stats Summary -->
-      <div class="card">
-        <h3>獎項統計</h3>
-        <ul id="summary" style="max-height: 200px; overflow-y: auto;"></ul>
-      </div>
-      
-       <!-- Probabilities -->
-      <div class="card">
-        <h3>機率一覽</h3>
-        <div id="probabilities">
-          <div id="probabilitiesList"></div>
+        <div class="rate-note">
+          即時匯率: <span id="exchangeRateDisplay">載入中...</span>
         </div>
       </div>
+    </section>
 
-    </div>
-
-    <!-- Right Column: Log -->
-    <div class="right-panel">
-      <div class="card" style="height: 100%; display: flex; flex-direction: column;">
-        <h3>抽取紀錄</h3>
-        <!-- 使用 flex-grow 讓 log 佔滿剩餘空間 -->
-        <div id="result" style="flex-grow: 1;"></div>
-      </div>
-    </div>
+    <!-- 右側：抽取紀錄 -->
+    <section class="card right-log-panel">
+      <h3>抽取紀錄</h3>
+      <div id="result"></div>
+    </section>
 
   </div>
+
+  <!-- 4. 獲得的 [S] 道具 -->
+  <section class="card">
+    <h3>獲得的 [S] 道具</h3>
+    <div id="recentSImages">
+      <div class="empty-tip">尚未獲得 [S] 道具</div>
+    </div>
+  </section>
+
+  <!-- 5. 底部雙欄：左(獎項統計) / 右(機率一覽) -->
+  <div class="bottom-grid">
+    <section class="card">
+      <h3>獎項統計</h3>
+      <ul id="summary"></ul>
+    </section>
+
+    <section class="card">
+      <h3>機率一覽</h3>
+      <div id="probabilitiesList"></div>
+    </section>
+  </div>
+
 </div>
 
 <script>
-  // 保持原有的 JavaScript 邏輯完全不變
-  // ------------------------------------
-  
-  // 獎池名稱列表（檔名，對應 banners/*.json）
+  // 獎池名稱列表（檔名，對應 data/*.json）
   const bannersList = [
-  "秘宴假面",
-  "幻影面紗",
-  "巧術疾奏",
-  "紫霄花郎",
-  "星辰牧者：阿利埃斯",
-  "日冕．灼耀花仙",
-  "幽潮吞源",
-  "猛虎奇談", 
-  "厄瑞玻斯的哀歌", 
-  "薇塔芳塔娜", 
-  "深淵的存在",
-//"帝國之子",
-//"飛龍乘雲",
-  "時光陀飛輪",
-  "腥紅噩夢",
-/* "以太貴族",
-  "暗影獵手",
-  "夢幻自動人形",
-  "薔薇魔法使",
-  "神聖騎士",
-  "滄海明珠",
-  "使徒",
-  "繆斯特務",
-  "神秘極光",
-  "薔薇彼岸",
-//"聖潔熾天使",
-//"幻想童話",
-//"埃力格",
-//"魅影君主",
-//"煥光琉璃",
-//"七界權能",
-//"煌雷騎士",
-//"冰海精靈",
-//"機械將軍",
-//"沙漠之星",
-//"幽藍星晨",
-//"漆黑魔使",
-//"百花精靈",
-//"西洋棋競技",
-//"心願支配者",
-//"蝶之安魂曲",
-//"灰白之龍",
-//"邪魔獵人Ⅲ",
-//"愛皮爾思",
-//"火炎羅索",
-//"天國主宰",
-//"弧光祭司",
-//"佩爾奇薩斯",
-//"異界統治者",
-//"假面舞會",
-//"班德學院騎士團",
-//"大地之神蓋亞",
-//"天狐巫女",
-//"奇蹟鍊金師",
-//"塔納托斯",
-//"海軍上校",
-//"邪魔獵人Ⅱ",
-//"烈焰骸龍",
-//"青風羽翼",
-  "納斯德戰鬥MK2",
-  "埃及神祇",
-  "冰晶貴族",
-//"銀月暴風",
-  "闇影煞星",
-  "冰鑽獨角獸",
-//"滅龍騎士團",
-//"赤血皇裔",
-//"修羅夜叉",
-//"夢饜暗影",
-  "駭浪蛟龍",
-  "邪魔獵人",
-  "皇室僕役",
-  "皇室鐵衛軍",
-  "虛空暴風",
-  "弧光惡魔",
-  "納斯德戰鬥",
-//"艾爾搜查隊上校",
-//"弧光天使",             */
+    "秘宴假面",
+    "幻影面紗",
+    "巧術疾奏",
+    "紫霄花郎",
+    "星辰牧者：阿利埃斯",
+    "日冕．灼耀花仙",
+    "幽潮吞源",
+    "猛虎奇談",
+    "厄瑞玻斯的哀歌",
+    "薇塔芳塔娜",
+    "深淵的存在",
+    "時光陀飛輪",
+    "腥紅噩夢",
   ];
 
   let currentBanner = bannersList[0];
-  let banners = {};  // 已載入的獎池資料
+  let banners = {};
   let items = [];
   let pityRates = { S: 0.10, A: 0.15, B: 0.20, C: 0.40 };
   let pity = 0, pityCount = 0, totalDraws = 0;
   const costPerDraw = 48;
   const stats = {};
   const recentSImages = [], recentSNames = [];
-  
-  // 新增匯率變數 (預設值 0.24，防止 API 失敗時顯示錯誤)
   let currentExchangeRate = 0.24;
 
   // 初始化選單與預載首個獎池
   function init() {
-    // 抓取即時匯率
     fetchExchangeRate();
 
     const select = document.getElementById("bannerSelect");
@@ -452,31 +571,28 @@
       opt.textContent = b;
       select.appendChild(opt);
     });
-    
+
     loadBanner(currentBanner).then(() => {
       switchBanner();
     }).catch(err => alert("載入獎池失敗：" + err));
   }
-  
-  // 新增：抓取匯率函數
+
+  // 抓取即時匯率
   function fetchExchangeRate() {
-    // 使用免費且通常支援 CORS 的 API
     fetch('https://api.exchangerate-api.com/v4/latest/TWD')
       .then(res => res.json())
       .then(data => {
-        if(data && data.rates && data.rates.HKD) {
+        if (data && data.rates && data.rates.HKD) {
           currentExchangeRate = data.rates.HKD;
-          // 更新 UI 顯示匯率
           const rateEl = document.getElementById('exchangeRateDisplay');
-          if(rateEl) rateEl.textContent = `1 TWD ≈ ${currentExchangeRate} HKD`;
-          // 如果已經有數據，立即更新顯示
+          if (rateEl) rateEl.textContent = `1 TWD ≈ ${currentExchangeRate} HKD`;
           updateDisplay();
         }
       })
       .catch(err => {
         console.error("匯率抓取失敗", err);
         const rateEl = document.getElementById('exchangeRateDisplay');
-        if(rateEl) rateEl.textContent = "使用預設匯率 (0.24)";
+        if (rateEl) rateEl.textContent = "使用預設匯率 (0.24)";
       });
   }
 
@@ -499,13 +615,13 @@
 
     if (banners[currentBanner]) {
       items = banners[currentBanner].items;
-      document.getElementById("bannerTitle").textContent = banners[currentBanner].title;
+      document.getElementById("bannerTitle").textContent = `封印的遺物挫冰機("${currentBanner}")`;
       resetAll();
       updateProbabilities();
     } else {
       loadBanner(currentBanner).then(() => {
         items = banners[currentBanner].items;
-        document.getElementById("bannerTitle").textContent = banners[currentBanner].title;
+        document.getElementById("bannerTitle").textContent = `封印的遺物挫冰機("${currentBanner}")`;
         resetAll();
         updateProbabilities();
       }).catch(err => alert("載入獎池失敗：" + err));
@@ -522,9 +638,8 @@
         recentSImages.unshift(item[3]);
         recentSNames.unshift(item[0]);
       }
-      // 優化了一下 log 的顯示樣式，增加可讀性
       let line = item[2] === "S"
-        ? `<span style="color:#FFD700; font-weight:bold;">第${totalDraws}抽：[${item[2]}] ${item[0]}</span>` // 金色顯示S
+        ? `<span style="color:#ffd700; font-weight:bold;">第${totalDraws}抽：[${item[2]}] ${item[0]}</span>`
         : `第${totalDraws}抽：[${item[2]}] ${item[0]}`;
       resultArr.push(line);
       pity += pityRates[item[2]];
@@ -532,11 +647,10 @@
       if (pity >= 100) {
         pity = 0;
         pityCount++;
-        resultArr.push(`<span style="color:#4FC3F7; font-weight:bold;">【保底${pityCount}次達成！】🎉</span>`);
+        resultArr.push(`<span style="color:#ffd700; font-weight:bold;">【保底${pityCount}次達成！】🎉</span>`);
       }
     }
 
-    // 最新抽獎顯示在上面
     resultArr.reverse();
     document.getElementById("result").innerHTML = resultArr.join("\n") + "<br>" + document.getElementById("result").innerHTML;
 
@@ -559,8 +673,10 @@
 
   // 更新進度條與數值
   function updateProgress() {
+    const pct = pity.toFixed(2) + "%";
     document.getElementById("pityBar").style.width = pity + "%";
-    document.getElementById("pityBar").textContent = pity.toFixed(2) + "%";
+    document.getElementById("pityBar").textContent = pct;
+    document.getElementById("pityText").textContent = pct;
     document.getElementById("pityCount").textContent = pityCount;
   }
 
@@ -574,9 +690,8 @@
       const count = stats[name];
       if (count > 0) {
         const li = document.createElement("li");
-        // 簡單區分顏色
-        let color = rarity === 'S' ? '#E65100' : rarity === 'A' ? '#1565C0' : '#333';
-        li.innerHTML = `<span style="color:${color}; font-weight:bold;">[${rarity}]</span> ${name} <span style="float:right">× ${count}</span>`;
+        let color = rarity === 'S' ? '#ffd700' : rarity === 'A' ? '#4fc3f7' : '#a0a0b0';
+        li.innerHTML = `<span><span style="color:${color}; font-weight:bold;">[${rarity}]</span> ${name}</span><span style="font-family:Consolas,monospace;">× ${count}</span>`;
         summary.appendChild(li);
       }
     }
@@ -585,19 +700,22 @@
   // 更新抽數與花費顯示
   function updateDisplay() {
     const costTWD = totalDraws * costPerDraw;
-    document.getElementById("totalCost").textContent = costTWD.toLocaleString(); // 台幣
+    document.getElementById("totalCost").textContent = costTWD.toLocaleString();
     document.getElementById("totalDraws").textContent = totalDraws.toLocaleString();
-    
-    // 計算並顯示港幣
+
     const costHKD = costTWD * currentExchangeRate;
     const elHKD = document.getElementById("totalCostHKD");
-    if(elHKD) elHKD.textContent = costHKD.toLocaleString(undefined, {maximumFractionDigits: 1});
+    if (elHKD) elHKD.textContent = costHKD.toLocaleString(undefined, { maximumFractionDigits: 1 });
   }
 
   // 顯示最近抽到的 S 道具圖片
   function updateRecentSImages() {
     const container = document.getElementById("recentSImages");
     container.innerHTML = "";
+    if (recentSImages.length === 0) {
+      container.innerHTML = `<div class="empty-tip">尚未獲得 [S] 道具</div>`;
+      return;
+    }
     for (let i = 0; i < recentSImages.length; i++) {
       const img = document.createElement("img");
       img.src = recentSImages[i];
@@ -644,7 +762,8 @@
       const name = item[0];
       const prob = item[1];
       const probPercent = (prob * 100).toFixed(4).replace(/0+$/, '').replace(/\.$/, '');
-      return `<div><span style="font-weight:bold; color:${rarity==='S'?'#E65100':'#555'}">[${rarity}]</span> ${name} <span style="float:right; color:#888">${probPercent}%</span></div>`;
+      const color = rarity === 'S' ? '#ffd700' : rarity === 'A' ? '#4fc3f7' : '#a0a0b0';
+      return `<div class="prob-item"><span><span style="font-weight:bold; color:${color}">[${rarity}]</span> ${name}</span><span style="color:#a0a0b0; font-family:Consolas,monospace;">${probPercent}%</span></div>`;
     }).join("");
   }
 
