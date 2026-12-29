@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-tw">
 <head>
   <meta charset="UTF-8" />
@@ -6,7 +7,10 @@
   <title>冰機模擬器</title>
   <link rel="icon" type="image/webp"
       href="https://github.com/add1010751/ice-simulator/blob/main/image/Icon_-_Relic_Burner.png?raw=true">
-  <style>
+  <script>
+try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+</script>
+<style>
     :root {
       --bg-color: #121218;
       --panel-bg: #1e1e26;
@@ -607,12 +611,69 @@
     .top-nav { margin: -20px -20px 20px; }
     .site-footer { margin-top: 0; }
     @media (max-width: 767px) { .top-nav { margin: -12px -12px 16px; } }
+
+    /* ===== 角落按鈕：淺色模式 / 靜音 ===== */
+    .top-nav .top-nav-inner { align-items: center; gap: 8px; }
+    .top-nav .top-nav-links { flex: 1; min-width: 0; }
+    .top-nav .corner-btn { flex-shrink: 0; min-width: 44px; height: 44px; width: auto; margin: 0; padding: 0 10px; display: flex; align-items: center; justify-content: center; gap: 4px;
+        border: 1px solid var(--n-line); border-radius: 8px; background: var(--n-card); color: var(--n-ink); font-family: inherit; font-size: 0.85rem; font-weight: 700; line-height: 1.2; cursor: pointer; white-space: nowrap; box-shadow: none; }
+    .top-nav .corner-btn:hover { border-color: var(--n-hi); background: var(--n-card); color: var(--n-ink); }
+    @media (max-width: 768px) {
+        .top-nav .top-nav-inner { display: grid; grid-template-columns: auto 1fr auto; }
+        .top-nav .corner-btn { height: 36px; }
+        .top-nav .mobile-nav-toggle { grid-column: 2; grid-row: 1; }
+        .top-nav .top-nav-links { grid-column: 1 / -1; grid-row: 2; }
+        .top-nav .corner-btn.is-right { grid-column: 3; grid-row: 1; }
+    }
+    :root[data-theme="light"] { --bg-color: #f2f3f7; --panel-bg: #ffffff; --slot-bg: #eceef4; --border-color: #d5d7e0;
+        --text-main: #1e1e26; --text-sub: #555568; color-scheme: light; --primary-color: #8a6200; --primary-dark: #6f4f00; --accent-color: #8a6200; --danger-color: #c2410c; --shadow: 0 5px 18px rgba(0,0,0,0.08); }
+    :root[data-theme="light"] .top-nav { --n-bg: #ffffff; --n-card: #eceef4; --n-line: #d5d7e0; --n-ink: #1e1e26; --n-hi: #00738a; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+    :root[data-theme="light"] h1 { text-shadow: none; }
+    :root[data-theme="light"] button:hover { background-color: #dfe2ea; color: var(--text-main); }
+    :root[data-theme="light"] .btn-primary, :root[data-theme="light"] .btn-primary:hover { color: #fff; background: linear-gradient(135deg, #8a6200, #a87700); }
+    :root[data-theme="light"] .btn-reset:hover { color: #a3330a; background: rgba(255,87,34,0.2); }
+    :root[data-theme="light"] select#bannerSelect { color: var(--text-main); border-color: var(--border-color); }
+    :root[data-theme="light"] .progress-bar { color: #111; text-shadow: none; }
+    :root[data-theme="light"] .stat-value { color: var(--text-main); }
+    :root[data-theme="light"] .stat-value.highlight { color: var(--accent-color); }
+    :root[data-theme="light"] .stat-row { border-bottom-color: var(--border-color); }
+    :root[data-theme="light"] #result { background: #f7f8fb; color: var(--text-main); }
+    :root[data-theme="light"] :is(#recentSImages, .summary-col) { background: rgba(0,0,0,0.04); }
+    :root[data-theme="light"] :is(.summary-col-title, .summary-list li) { border-bottom-color: var(--border-color); }
+    :root[data-theme="light"] [style*="color:#ffd700"] { color: #8a6200 !important; }
+    :root[data-theme="light"] [style*="color:#4fc3f7"] { color: #0277bd !important; }
+    :root[data-theme="light"] [style*="color:#a0a0b0"] { color: #555568 !important; }
+    :root[data-theme="light"] ::-webkit-scrollbar-track { background: #e6e8ef; }
+    :root[data-theme="light"] ::-webkit-scrollbar-thumb { background: #b4b7c4; }
+    :root[data-theme="light"] .site-footer { color: #5f5f6b; }
+
+    /* ===== 彩蛋彈窗 ===== */
+    .egg { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; background: rgba(5,8,20,0.93); color: #fff; cursor: pointer; }
+    .egg i { position: absolute; pointer-events: none; }
+    .egg-slash i { left: -20%; top: var(--y); width: 140%; height: 4px; opacity: 0; transform: rotate(var(--r)) scaleX(0);
+        background: linear-gradient(90deg, transparent, #7df9ff, #fff, #7df9ff, transparent); box-shadow: 0 0 16px #00e5ff;
+        animation: egg-cut 0.45s ease-out calc(var(--i) * 0.09s) forwards; }
+    @keyframes egg-cut { 0% { opacity: 1; transform: rotate(var(--r)) scaleX(0); } 45% { opacity: 1; transform: rotate(var(--r)) scaleX(1); } 100% { opacity: 0.18; transform: rotate(var(--r)) scaleX(1); } }
+    .egg-party::before { content: ""; position: absolute; width: 200vmax; height: 200vmax; animation: egg-spin 6s linear infinite;
+        background: repeating-conic-gradient(rgba(255,215,0,0.2) 0 10deg, transparent 10deg 20deg); }
+    @keyframes egg-spin { to { transform: rotate(360deg); } }
+    .egg-party i { left: var(--x); top: -5%; width: 10px; height: 16px; background: hsl(calc(var(--i) * 47), 95%, 62%);
+        animation: egg-fall 1.6s linear calc(var(--i) * -0.13s) infinite; }
+    @keyframes egg-fall { to { top: 105%; transform: rotate(720deg); } }
+    .egg-gif { position: relative; max-width: 90vw; max-height: 60vh; }
+    .egg-text { position: relative; text-align: center; padding: 0 16px; animation: egg-pop 0.5s cubic-bezier(.2,1.8,.4,1) both; }
+    .egg-text b { display: block; font: 700 clamp(3rem, 14vw, 7rem)/1.1 Consolas, monospace; color: #ffd700; text-shadow: 0 0 24px rgba(255,215,0,0.8); }
+    .egg-text span { display: block; font-size: clamp(1.5rem, 7vw, 3rem); font-weight: 700; text-shadow: 0 2px 12px #000; }
+    @keyframes egg-pop { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .egg .egg-close { position: relative; margin-top: 28px; }
+    @media (prefers-reduced-motion: reduce) { .egg *, .egg::before { animation: none !important; } .egg i { display: none; } }
 </style>
 </head>
 <body>
 
 <div class="top-nav" id="top-nav">
     <div class="top-nav-inner">
+        <button type="button" class="corner-btn" id="theme-toggle"></button>
         <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-expanded="false" aria-controls="top-nav-links" aria-label="展開連結選單">▾</button>
         <nav class="top-nav-links" id="top-nav-links" aria-label="其他模擬器與機率來源">
             <a class="nav-link-card" href="https://m.elsword.nexon.com/news/probability" target="_blank" rel="noopener noreferrer">
@@ -636,6 +697,7 @@
                 <span>強化模擬</span>
             </a>
         </nav>
+        <button type="button" class="corner-btn is-right" id="mute-toggle"></button>
     </div>
 </div>
 
@@ -694,10 +756,10 @@
 
       <div class="side-controls">
         <div class="btn-grid">
-          <button class="btn-primary" onclick="draw(1)">單抽</button>
-          <button class="btn-primary" onclick="draw(10)">10連</button>
-          <button class="btn-primary" onclick="draw(30)">30連</button>
-          <button class="btn-primary" onclick="draw(100)">100連</button>
+          <button class="btn-primary" onclick="playClick(); draw(1)">單抽</button>
+          <button class="btn-primary" onclick="playClick(); draw(10)">10連</button>
+          <button class="btn-primary" onclick="playClick(); draw(30)">30連</button>
+          <button class="btn-primary" onclick="playClick(); draw(100)">100連</button>
         </div>
         <div class="custom-draw">
           <input type="number" id="customDrawCount" placeholder="輸入自訂抽數" min="1" />
@@ -752,7 +814,7 @@
   <!-- 5. 底部來源超連結與瀏覽統計 -->
   <div class="site-footer">
     <div>累積瀏覽：<span id="busuanzi_page_uv">載入中...</span></div>
-    <div>最後更新日期：2026/12/29</div>
+    <div>最後更新日期：2026/12/30</div>
 </div>
 
 </div>
@@ -908,6 +970,118 @@
     }
   }
 
+  // ===== 音效 =====
+  const CLICK_SOUND = "https://github.com/add1010751/Elsword_Strengthen/raw/refs/heads/main/%E9%9F%B3%E6%95%88/%E9%BB%9E%E6%93%8A.mp3";
+  let isMuted = false;
+  try { isMuted = localStorage.getItem('muted') === '1'; } catch (e) {}
+
+  function playClick() {
+    if (!isMuted) new Audio(CLICK_SOUND).play().catch(() => {});
+  }
+
+  // ===== 彩蛋彈窗 =====
+  // gif / sound 填入檔案網址即可換成自己的素材；留空則用內建動畫與合成音
+  const EGGS = {
+    48763:  { title: "星爆氣流斬", gif: "https://github.com/add1010751/ice-simulator/blob/main/meme/%E6%98%9F%E7%88%86%E6%B0%A3%E6%B5%81%E6%96%AC.gif?raw=true", sound: "https://github.com/add1010751/ice-simulator/raw/refs/heads/main/meme/%E6%98%9F%E7%88%86%E6%B0%A3%E6%B5%81%E6%96%AC.mp3", effect: "slash", ms: 100000 },
+    114514: { title: "いいよ！こいよ！", gif: "https://github.com/add1010751/ice-simulator/blob/main/meme/%E3%81%84%E3%81%84%E3%82%88%EF%BC%81%E3%81%93%E3%81%84%E3%82%88%EF%BC%81.gif?raw=true", sound: "https://github.com/add1010751/ice-simulator/raw/refs/heads/main/meme/%E3%81%84%E3%81%84%E3%82%88%EF%BC%81%E3%81%93%E3%81%84%E3%82%88%EF%BC%81.mp3", effect: "party", ms: 5000 }
+  };
+  let eggAudio = null, eggContext = null, eggOpen = false;
+
+  function stopEggSound() {
+    if (eggAudio) { eggAudio.pause(); eggAudio = null; }
+    if (eggContext) { eggContext.close(); eggContext = null; }
+  }
+
+  function playEggSound(egg) {
+    if (isMuted) return;
+    if (egg.sound) {
+      eggAudio = new Audio(egg.sound);
+      eggAudio.play().catch(() => {});
+      return;
+    }
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (!Context) return;
+    const ac = eggContext = new Context();
+    const tone = (type, from, to, start, length, volume) => {
+      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + start;
+      o.type = type;
+      o.frequency.setValueAtTime(from, t);
+      o.frequency.exponentialRampToValueAtTime(to, t + length);
+      g.gain.setValueAtTime(volume, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + length);
+      o.connect(g).connect(ac.destination);
+      o.start(t);
+      o.stop(t + length);
+    };
+    if (egg.effect === "slash") {
+      for (let i = 0; i < 16; i++) tone("sawtooth", 1800 + (i % 2) * 600, 180, i * 0.09, 0.1, 0.12);
+      tone("square", 220, 40, 1.5, 0.9, 0.2);
+	} else {
+      [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone("triangle", f, f, i * 0.14, i === 5 ? 0.8 : 0.16, 0.2));
+    }
+  }
+
+  function showEgg(count, done) {
+    if (eggOpen) return;
+    eggOpen = true;
+    const egg = EGGS[count];
+    const previousFocus = document.activeElement;
+    const box = document.createElement("div");
+    box.className = "egg egg-" + egg.effect;
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", egg.title);
+
+    if (egg.gif) {
+      const img = document.createElement("img");
+      img.className = "egg-gif";
+      img.src = egg.gif;
+      img.alt = "";
+      box.appendChild(img);
+	  const total = egg.effect === "slash" ? 16 : 40;
+      for (let i = 0; i < total; i++) {
+        const piece = document.createElement("i");
+        piece.style.setProperty("--i", i);
+        piece.style.setProperty("--x", Math.random() * 100 + "%");
+        piece.style.setProperty("--y", 15 + Math.random() * 70 + "%");
+        piece.style.setProperty("--r", (i % 2 ? 1 : -1) * (20 + Math.random() * 40) + "deg");
+        box.appendChild(piece);
+      }
+    }
+    const text = document.createElement("div");
+    text.className = "egg-text";
+    const number = document.createElement("b"), title = document.createElement("span");
+    number.textContent = count;
+    title.textContent = egg.title;
+    text.append(number, title);
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "egg-close";
+    close.textContent = "跳過";
+    box.append(text, close);
+    document.body.appendChild(box);
+    close.focus();
+    playEggSound(egg);
+
+    const finish = () => {
+      if (!eggOpen) return;
+      eggOpen = false;
+      clearTimeout(timer);
+      document.removeEventListener("keydown", onKey);
+      stopEggSound();
+      box.remove();
+      if (previousFocus) previousFocus.focus();
+      done();
+    };
+    const onKey = e => {
+      if (e.key === "Escape") finish();
+      if (e.key === "Tab") { e.preventDefault(); close.focus(); }
+    };
+    const timer = setTimeout(finish, egg.ms);
+    document.addEventListener("keydown", onKey);
+    box.addEventListener("click", finish);
+  }
+
   // 抽獎邏輯
   function draw(times) {
     let resultArr = [];
@@ -1044,11 +1218,12 @@
       return;
     }
 
-    if (count == 48763) {
-      alert("星爆氣流斬");
-    } else if (count == 114514) {
-      alert("いいよ！こいよ！");
-    } else if (count > 100000) {
+    if (EGGS[count]) {
+      // 彈窗結束後才抽，避免大量抽獎時動畫卡住
+      showEgg(count, () => draw(count));
+      return;
+    }
+    if (count > 100000) {
       alert("抽數不能超過100000");
       return;
     }
@@ -1105,6 +1280,35 @@
         btn.setAttribute('aria-label', open ? '收起連結選單' : '展開連結選單');
         btn.textContent = open ? '▴' : '▾';
     });
+})();
+</script>
+<script>
+(() => {
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle');
+    const muteBtn = document.getElementById('mute-toggle');
+    const save = (key, value) => { try { localStorage.setItem(key, value); } catch (e) {} };
+    function show() {
+        const light = root.dataset.theme === 'light';
+        themeBtn.textContent = light ? '🌙 深色' : '☀️ 淺色';
+        themeBtn.setAttribute('aria-label', light ? '切換為深色網頁' : '切換為淺色網頁');
+        muteBtn.textContent = isMuted ? '🔇 靜音' : '🔊 音效';
+        muteBtn.setAttribute('aria-label', '靜音');
+        muteBtn.setAttribute('aria-pressed', String(isMuted));
+    }
+    themeBtn.addEventListener('click', () => {
+        const light = root.dataset.theme !== 'light';
+        if (light) root.dataset.theme = 'light'; else delete root.dataset.theme;
+        save('theme', light ? 'light' : 'dark');
+        show();
+    });
+    muteBtn.addEventListener('click', () => {
+        isMuted = !isMuted;
+        save('muted', isMuted ? '1' : '0');
+        if (isMuted) stopEggSound();
+        show();
+    });
+    show();
 })();
 </script>
 </body>
