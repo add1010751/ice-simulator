@@ -1201,6 +1201,8 @@ try { if (localStorage.getItem('theme') === 'light') document.documentElement.da
 
   // 重置所有狀態
   function resetAll() {
+	const ClickSOUNDS = "https://github.com/add1010751/Elsword_Strengthen/raw/refs/heads/main/%E9%9F%B3%E6%95%88/%E9%BB%9E%E6%93%8A.mp3";
+	if (!isMuted) new Audio(ClickSOUNDS).play().catch(() => {});
     pity = 0; pityCount = 0; totalDraws = 0;
     recentSImages.length = 0; recentSNames.length = 0;
     for (const key in stats) stats[key] = 0;
